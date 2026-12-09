@@ -1,5 +1,4 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import { Link, NavLink, useLocation, useNavigate } from 'react-router';
+import { Link, NavLink, useLocation } from 'react-router';
 
 import { AppRoutes } from '@/app/routes';
 import { AzulejoStrip } from '@/components/AzulejoStrip';
@@ -7,6 +6,8 @@ import { useAuth } from '@/features/auth/AuthContext';
 
 export function App() {
   const { isAuthenticated, isGuest, logout } = useAuth();
+  // Search results belong to Bookings (that's where the search box lives).
+  const onSearch = useLocation().pathname === '/search';
 
   return (
     <div className="min-h-screen">
@@ -28,22 +29,21 @@ export function App() {
             <>
               <nav aria-label="Main" className="flex gap-1 text-sm">
                 {[
-                  { to: '/', label: 'Bookings' },
-                  { to: '/calls', label: 'Calls' },
-                ].map(({ to, label }) => (
+                  { to: '/', label: 'Bookings', alsoActive: onSearch },
+                  { to: '/calls', label: 'Calls', alsoActive: false },
+                ].map(({ to, label, alsoActive }) => (
                   <NavLink
                     key={to}
                     to={to}
                     end
                     className={({ isActive }) =>
-                      `inline-flex h-11 items-center rounded-md px-2 sm:h-auto sm:px-3 sm:py-1.5 ${isActive ? 'bg-azulejo-50 font-medium text-azulejo-800' : 'text-stone-700 hover:bg-stone-100'}`
+                      `inline-flex h-11 items-center rounded-md px-2 sm:h-auto sm:px-3 sm:py-1.5 ${isActive || alsoActive ? 'bg-azulejo-50 font-medium text-azulejo-800' : 'text-stone-700 hover:bg-stone-100'}`
                     }
                   >
                     {label}
                   </NavLink>
                 ))}
               </nav>
-              <SearchBox byNameOnly={isGuest} />
               <button
                 type="button"
                 onClick={logout}
@@ -60,33 +60,5 @@ export function App() {
         <AppRoutes />
       </main>
     </div>
-  );
-}
-
-function SearchBox({ byNameOnly }: { byNameOnly: boolean }) {
-  const navigate = useNavigate();
-  const location = useLocation();
-  // On the search page, show what was searched so it can be changed; elsewhere, empty.
-  const searched =
-    location.pathname === '/search' ? (new URLSearchParams(location.search).get('q') ?? '') : '';
-  const [query, setQuery] = useState(searched);
-  useEffect(() => setQuery(searched), [searched]);
-
-  function handleSubmit(e: FormEvent) {
-    e.preventDefault();
-    if (query.trim()) navigate(`/search?q=${encodeURIComponent(query.trim())}`);
-  }
-
-  return (
-    <form role="search" onSubmit={handleSubmit} className="order-last w-full sm:order-none sm:w-64">
-      <input
-        type="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder={byNameOnly ? 'Search by name' : 'Search name or phone'}
-        aria-label={byNameOnly ? 'Search bookings by name' : 'Search bookings by name or phone'}
-        className="h-11 w-full rounded-md border border-stone-300 px-3 text-sm sm:h-auto sm:py-1.5"
-      />
-    </form>
   );
 }

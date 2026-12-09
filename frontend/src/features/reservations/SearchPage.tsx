@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router';
 import { useAuth } from '@/features/auth/AuthContext';
 import { CallPanel } from '@/features/calls/CallPanel';
 import { Flash, describeBooking } from '@/features/reservations/Flash';
+import { SearchBox } from '@/features/reservations/SearchBox';
 import { searchParamsFor, useSearchReservations } from '@/features/reservations/queries';
 import { ReservationRow, plural } from '@/features/reservations/ReservationRow';
 import type { Reservation } from '@/features/reservations/types';
@@ -37,6 +38,7 @@ export function SearchPage() {
             {by.phone ? 'Matching this phone number.' : 'Names containing this text, on any date.'}
           </p>
         )}
+        <SearchBox className="mt-3 w-full sm:w-80" />
       </div>
 
       {flash && <Flash message={flash} onDismiss={() => setFlash(null)} />}
@@ -44,8 +46,8 @@ export function SearchPage() {
       {!by && (
         <p className="text-sm text-stone-600">
           {isGuest
-            ? 'Type a name in the search box.'
-            : 'Type a name or a phone number in the search box.'}
+            ? 'Type a name in the search box above.'
+            : 'Type a name or a phone number in the search box above.'}
         </p>
       )}
       {phoneNotAllowed && (
