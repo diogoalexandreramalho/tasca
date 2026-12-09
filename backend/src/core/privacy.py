@@ -12,9 +12,10 @@ import phonenumbers
 
 MASK = "•"
 
-# 6+ digits, optionally separated by spaces, dots or brackets: "912 345 678",
-# "+351 912.345.678". Not "20:30" (colon) or "4 people".
-_PHONE_LIKE = re.compile(r"\+?\d(?:[ .()]*\d){5,}")
+# 6+ digits, optionally separated by spaces, dots, hyphens or brackets:
+# "912 345 678", "+351 912.345.678", "912-345-678" (how the transcription often
+# writes it). Not "20:30" (colon), "12:00-13:30" or "4 people".
+_PHONE_LIKE = re.compile(r"\+?\d(?:[ .()-]*\d){5,}")
 
 
 def mask_phone(phone: str) -> str:
