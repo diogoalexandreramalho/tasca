@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 300" width="680" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">How Tasca works</title>
+  <desc id="desc">Customers talk to the ElevenLabs agent from the website. The website gets a single-use call token from the API. The agent uses the API's tools and sends it the call log. The API stores bookings and calls in the database. Staff read them in the dashboard.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#185FA5"/>
+    </marker>
+    <pattern id="tile" width="12" height="12" patternUnits="userSpaceOnUse">
+      <rect width="12" height="12" fill="#E6F1FB"/>
+      <path d="M6 1 L11 6 L6 11 L1 6 Z" fill="none" stroke="#185FA5" stroke-width="0.8"/>
+      <circle cx="6" cy="6" r="1.4" fill="#185FA5"/>
+    </pattern>
+  </defs>
+
+  <!-- Own background, so it reads the same in GitHub's light and dark modes. -->
+  <rect width="680" height="300" rx="12" fill="#FBF6EC"/>
+  <rect width="680" height="10" fill="url(#tile)"/>
+
+  <g font-family="Fraunces, Georgia, 'Times New Roman', serif" fill="#0C447C" font-size="15">
+    <text x="90" y="52" text-anchor="middle">Customer</text>
+    <text x="590" y="52" text-anchor="middle">Staff</text>
+  </g>
+
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13">
+    <rect x="20" y="80" width="140" height="56" rx="10" fill="#fff" stroke="#B5D4F4"/>
+    <text x="90" y="104" text-anchor="middle" fill="#042C53" font-weight="600">Website</text>
+    <text x="90" y="123" text-anchor="middle" fill="#78716c" font-size="11">Talk to Tasca</text>
+
+    <rect x="270" y="30" width="150" height="56" rx="10" fill="#185FA5"/>
+    <text x="345" y="54" text-anchor="middle" fill="#fff" font-weight="600">ElevenLabs agent</text>
+    <text x="345" y="73" text-anchor="middle" fill="#E6F1FB" font-size="11">listens, speaks, decides</text>
+
+    <rect x="270" y="150" width="150" height="56" rx="10" fill="#fff" stroke="#B5D4F4"/>
+    <text x="345" y="174" text-anchor="middle" fill="#042C53" font-weight="600">API</text>
+    <text x="345" y="193" text-anchor="middle" fill="#78716c" font-size="11">booking rules, tools</text>
+
+    <rect x="270" y="240" width="150" height="48" rx="10" fill="#fff" stroke="#B5D4F4"/>
+    <text x="345" y="269" text-anchor="middle" fill="#042C53" font-weight="600">Database</text>
+
+    <rect x="520" y="80" width="140" height="56" rx="10" fill="#fff" stroke="#B5D4F4"/>
+    <text x="590" y="104" text-anchor="middle" fill="#042C53" font-weight="600">Dashboard</text>
+    <text x="590" y="123" text-anchor="middle" fill="#78716c" font-size="11">bookings and calls</text>
+  </g>
+
+  <g stroke="#185FA5" stroke-width="1.5" fill="none">
+    <path d="M90 60 V78" marker-end="url(#arrow)"/>
+    <path d="M590 60 V78" marker-end="url(#arrow)"/>
+    <path d="M163 96 C210 96 218 58 265 58" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+    <path d="M160 122 C215 122 220 178 268 178" marker-end="url(#arrow)" stroke-dasharray="4 4"/>
+    <path d="M345 86 V148" marker-end="url(#arrow)"/>
+    <path d="M345 206 V238" marker-end="url(#arrow)"/>
+    <path d="M518 108 C470 108 470 168 422 168" marker-end="url(#arrow)"/>
+  </g>
+
+  <g font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11" fill="#185FA5">
+    <text x="214" y="66" text-anchor="middle">voice</text>
+    <text x="200" y="166" text-anchor="middle">call token</text>
+    <text x="352" y="122">tools + call log</text>
+    <text x="503" y="160" text-anchor="middle">reads</text>
+  </g>
+</svg>
