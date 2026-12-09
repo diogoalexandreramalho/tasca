@@ -5,6 +5,7 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { CallPanel } from '@/features/calls/CallPanel';
 import { Flash, describeBooking } from '@/features/reservations/Flash';
 import { NewBookingPanel } from '@/features/reservations/NewBookingPanel';
+import { SearchBox } from '@/features/reservations/SearchBox';
 import { useDayReservations, useSlots } from '@/features/reservations/queries';
 import { ReservationRow, plural } from '@/features/reservations/ReservationRow';
 import type { BookingSlot, Reservation } from '@/features/reservations/types';
@@ -44,6 +45,7 @@ export function DayViewPage() {
   return (
     <div className="flex flex-col gap-6">
       <DateNav date={date} today={today} onChange={goToDate}>
+        <SearchBox className="order-last w-full sm:order-none sm:w-56" />
         {!isGuest && (
           <button
             type="button"
